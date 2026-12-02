@@ -44,11 +44,6 @@ class Vial < Formula
     end
   end
 
-  def post_install
-    # Remove quarantine attribute so unsigned binary runs on macOS
-    system_command "xattr", args: ["-d", "com.apple.quarantine", bin/"vial"], print_stderr: false
-  end
-
   test do
     system "#{bin}/vial", "version"
   end
